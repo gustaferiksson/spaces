@@ -69,6 +69,8 @@ public final class SnapController {
     }
     guard let drag, drag.isMoving, let target else { return }
     mover.snap(drag.window, to: target.action, on: target.screen, from: drag.original)
+    DistributedNotificationCenter.default().postNotificationName(
+      NSNotification.Name("dev.gustaf.Spaces.windowSnapped"), object: nil, userInfo: nil, deliverImmediately: true)
   }
 }
 
