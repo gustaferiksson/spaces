@@ -53,9 +53,10 @@ final class Engine {
     indicator = SpaceIndicator()
     hotKeys = try? HotKeyListener { [weak self] action in self?.perform(action) }
     registerShortcuts()
-    snap = SnapController(mover: mover, isEnabled: { [settings] in settings.windowSnappingEnabled }) {
-      [settings] zone in settings.snapActions[zone]
-    }
+    snap = SnapController(
+      mover: mover, isEnabled: { [settings] in settings.windowSnappingEnabled },
+      announcesSnaps: { [settings] in settings.announceSnaps }
+    ) { [settings] zone in settings.snapActions[zone] }
   }
 
   func perform(_ action: HotKeyAction) {
