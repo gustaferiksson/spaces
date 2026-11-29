@@ -6,7 +6,7 @@
 <title>Spaces: switch Spaces instantly, snap windows into place</title>
 <meta name="description" content="A small native menu bar app that drops the Space slide animation and tiles windows with a shortcut or a drag.">
 <link rel="canonical" href="https://spaces.gustaf.dev/">
-<meta name="theme-color" content="#1c1c1e">
+<meta name="theme-color" content="#2b2d33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spaces">
 <meta property="og:title" content="Spaces: switch Spaces instantly, snap windows into place">
@@ -22,7 +22,7 @@
 :root { color-scheme: dark; --ink: #f5f5f7; --muted: rgb(245 245 247 / .6); --line: rgb(255 255 255 / .14) }
 * { box-sizing: border-box }
 html, body { margin: 0 }
-body { min-height: 100vh; background: radial-gradient(120% 70% at 50% 0%, #2b2d33 0%, #15161a 50%, #050506 100%) fixed; color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+body { min-height: 100vh; background: #2b2d33 radial-gradient(120% 70% at 50% 0%, #2b2d33 0%, #15161a 50%, #050506 100%) fixed; color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
 main { padding: 96px max(24px, 50% - 356px) 64px; text-align: center; overflow-x: clip }
 .hero { position: relative; display: grid; place-items: center; height: 260px }
 .spaces { position: absolute; left: 50%; top: 50%; display: flex; gap: 24px; translate: -50% -50%; animation: slide 14s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent) }
