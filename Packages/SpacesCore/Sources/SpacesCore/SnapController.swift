@@ -5,6 +5,7 @@ import SwiftUI
 public final class SnapController {
   private let mover: WindowMover
   private let isEnabled: () -> Bool
+  private let announcesSnaps: () -> Bool
   private let actionForZone: (SnapZone) -> WindowAction?
   private let overlay = SnapOverlay()
   private var monitor: Any?
@@ -12,10 +13,12 @@ public final class SnapController {
   private var target: (action: WindowAction, screen: NSScreen)?
 
   public init(
-    mover: WindowMover, isEnabled: @escaping () -> Bool, actionForZone: @escaping (SnapZone) -> WindowAction?
+    mover: WindowMover, isEnabled: @escaping () -> Bool, announcesSnaps: @escaping () -> Bool,
+    actionForZone: @escaping (SnapZone) -> WindowAction?
   ) {
     self.mover = mover
     self.isEnabled = isEnabled
+    self.announcesSnaps = announcesSnaps
     self.actionForZone = actionForZone
     monitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .leftMouseDragged, .leftMouseUp]) {
       [weak self] event in
@@ -69,6 +72,7 @@ public final class SnapController {
     }
     guard let drag, drag.isMoving, let target else { return }
     mover.snap(drag.window, to: target.action, on: target.screen, from: drag.original)
+    guard announcesSnaps() else { return }
     DistributedNotificationCenter.default().postNotificationName(
       NSNotification.Name("dev.gustaf.Spaces.windowSnapped"), object: nil, userInfo: nil, deliverImmediately: true)
   }

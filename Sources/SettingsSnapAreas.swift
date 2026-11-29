@@ -83,6 +83,14 @@ struct SnapAreasSettings: View {
       }
       .disabled(!settings.windowSnappingEnabled)
 
+      Section {
+        Toggle(isOn: $settings.announceSnaps) {
+          Text("Let other apps react to snaps")
+          Text("Apps such as Haptic can play feedback when a window snaps.")
+        }
+      }
+      .disabled(!settings.windowSnappingEnabled)
+
       if macOSTiles {
         Section {
           LabeledContent {
@@ -105,7 +113,7 @@ struct SnapAreasSettings: View {
       }
     }
     .formStyle(.grouped)
-    .frame(height: macOSTiles ? 644 : 548)
+    .frame(height: macOSTiles ? 708 : 612)
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
       macOSTiles =
         UserDefaults(suiteName: "com.apple.WindowManager")?.object(forKey: "EnableTilingByEdgeDrag") as? Bool ?? true

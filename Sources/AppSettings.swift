@@ -35,6 +35,7 @@ final class AppSettings {
   var screenCornerStyles: [String: ScreenCornerStyle] {
     didSet { store.set(try? JSONEncoder().encode(screenCornerStyles), forKey: "screenCornerStyles") }
   }
+  var announceSnaps: Bool { didSet { store.set(announceSnaps, forKey: "announceSnaps") } }
   var windowGap: Double { didSet { store.set(windowGap, forKey: "windowGap") } }
   var snapActions: [SnapZone: WindowAction] {
     didSet {
@@ -56,6 +57,7 @@ final class AppSettings {
     screenCornersEnabled = store.bool(forKey: "screenCornersEnabled")
     screenCornerStyles = store.data(forKey: "screenCornerStyles")
       .flatMap { try? JSONDecoder().decode([String: ScreenCornerStyle].self, from: $0) } ?? [:]
+    announceSnaps = store.bool(forKey: "announceSnaps")
     windowGap = store.double(forKey: "windowGap")
     let storedSnapActions = (store.dictionary(forKey: "snapActions") as? [String: String]).map { stored in
       Dictionary(
