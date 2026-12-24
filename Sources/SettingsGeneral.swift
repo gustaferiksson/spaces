@@ -68,6 +68,19 @@ struct GeneralSettings: View {
 
       Section {
         LabeledContent {
+          Image(systemName: "switch.2")
+            .font(.title2)
+            .foregroundStyle(.secondary)
+        } label: {
+          Text("Add a Spaces control")
+          Text("Open Control Center, choose Edit Controls, then add Instant Space Switching or Window Snapping to turn it on or off from Control Center or the menu bar.")
+        }
+      } header: {
+        Text("Control Center")
+      }
+
+      Section {
+        LabeledContent {
           Button("Open Keyboard Shortcuts…") {
             NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts")!)
           }

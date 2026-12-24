@@ -25,10 +25,19 @@ targets:
     platform: macOS
     sources:
       - path: Sources
+      - path: Shared
+      - path: SpacesControl/ControlIntents.swift
       # XcodeGen has no `resources` key; the asset catalog must be listed as a source.
       - path: Resources/Assets.xcassets
     dependencies:
       - package: SpacesCore
+      - target: SpacesControl
+        embed: true
+    entitlements:
+      path: Resources/Spaces.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - 82K3YC8HVF.dev.gustaf.Spaces
     settings:
       base:
         PRODUCT_NAME: Spaces
@@ -50,3 +59,32 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: dev.gustaf.Spaces
             CFBundleURLSchemes: [spaces]
+
+  SpacesControl:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: SpacesControl
+      - path: Shared
+    entitlements:
+      path: SpacesControl/SpacesControl.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - 82K3YC8HVF.dev.gustaf.Spaces
+    settings:
+      base:
+        PRODUCT_NAME: SpacesControl
+        PRODUCT_BUNDLE_IDENTIFIER: dev.gustaf.Spaces.SpacesControl
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+        ARCHS: arm64
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SPACES_CONTROL_EXTENSION"
+    info:
+      path: SpacesControl/Info.plist
+      properties:
+        CFBundleDisplayName: Spaces
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

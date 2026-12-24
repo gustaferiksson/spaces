@@ -3,7 +3,7 @@ import SpacesCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-  let engine = Engine(settings: .shared)
+  let engine = Engine.shared
   let updater = AppUpdater()
   private lazy var statusMenu = StatusMenu(engine: engine, settings: .shared, updater: updater)
   private let screenCorners = ScreenCornersController(settings: .shared)
