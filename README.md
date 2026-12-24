@@ -29,9 +29,10 @@ Press ⌃← or ⌃→ and you're on the next Desktop at once, with a glass pill
 | **Control Center** | **⌃⌥⌘C** opens Control Center. Press it again to close. |
 | **Snap areas** | Drag a window to a screen edge or corner and a translucent preview shows where it will land. Each edge and corner's action is set in Settings. Drag a snapped window away and it returns to its earlier size. |
 | **Screen corners** | Opt in under Settings › Screen Corners to round your displays with click-through black overlays, sized automatically for each display. Choose a size preset, continuous or circular curves, and individual corners. |
+| **Controls** | Instant Space Switching and Window Snapping can be added to Control Center, or to the menu bar on their own. |
 | **Updates** | Checks GitHub Releases and installs new versions in place. |
 
-All shortcuts can be changed in Settings › Shortcuts. Space switching and window snapping can each be turned off in Settings or the menu bar menu.
+All shortcuts can be changed in Settings › Shortcuts. Space switching and window snapping can each be turned off in Settings, Control Center or the menu bar menu.
 
 ## Install
 

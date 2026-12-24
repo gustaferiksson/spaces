@@ -1,9 +1,12 @@
 import AppKit
 import Observation
 import SpacesCore
+import WidgetKit
 
 @MainActor @Observable
 final class Engine {
+  static let shared = Engine(settings: .shared)
+
   let settings: AppSettings
   private(set) var isTrusted = AXIsProcessTrusted()
   private(set) var takenShortcuts: Set<HotKeyAction> = []
@@ -14,6 +17,7 @@ final class Engine {
     set {
       settings.spaceSwitchingEnabled = newValue
       registerShortcuts()
+      updateControls()
     }
   }
 
@@ -22,6 +26,7 @@ final class Engine {
     set {
       settings.windowSnappingEnabled = newValue
       registerShortcuts()
+      updateControls()
     }
   }
 
@@ -38,6 +43,7 @@ final class Engine {
   }
 
   func start() {
+    updateControls()
     spaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
       forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main
     ) { [weak self] _ in
@@ -83,6 +89,13 @@ final class Engine {
 
   func registerShortcuts() {
     takenShortcuts = hotKeys?.register(settings.shortcuts.filter { settings.isEnabled($0.key) }) ?? []
+  }
+
+  private func updateControls() {
+    let group = UserDefaults(suiteName: SpacesDefaults.suiteName)
+    group?.set(settings.spaceSwitchingEnabled, forKey: SpacesDefaults.spaceSwitchingKey)
+    group?.set(settings.windowSnappingEnabled, forKey: SpacesDefaults.windowSnappingKey)
+    ControlCenter.shared.reloadAllControls()
   }
 
   private func waitForAccessibility() async {
